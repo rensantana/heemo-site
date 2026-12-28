@@ -1,0 +1,241 @@
+/* A landing usa as cores e a fonte de site.css. Texto em rem: acompanha a letra que a pessoa escolheu no navegador. */
+.landing {
+  --wall: #5B3B8C;
+  --on-wall: #F6F4F1;
+  --apricot: #F3B27A;
+  --owe: #A8501A;
+  --slab: 12px;
+  --page: 1600px;
+  --gutter: clamp(20px, 5cqw, 72px);
+  container-type: inline-size;
+  font-size: 1.0625rem;
+}
+.landing p { margin: 0; text-wrap-style: pretty; }
+/* O teto em cqw faz a palavra mais comprida caber na tela com a letra grande. */
+.landing h2 { margin: 0; font-size: min(clamp(2.125rem, 9.4cqw, 4rem), 11.4cqw); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* As duas casas, vistas em corte: um cômodo ao lado do outro, com o título escrito nas paredes. */
+.homes { max-width: var(--page); margin: 0 auto; container-type: inline-size; }
+.homes-plan { --room: 100cqw; display: grid; grid-template-columns: minmax(0, 1fr); }
+.homes-plan::before { content: ""; grid-area: 1 / 1 / 6 / 2; background: var(--wall) url("img/wall.webp") 0 0 / 200px; }
+.homes-plan > * { grid-column: 1; position: relative; }
+.homes-bar { grid-row: 1; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 16px var(--gutter) 24px; }
+.homes-logo { height: 36px; width: auto; margin-left: -4px; }
+.homes-title, .homes-pitch, .homes-soon { z-index: 1; padding: 0 var(--gutter); }
+.homes-title { grid-row: 2; margin: 0; color: var(--on-wall); font-size: min(clamp(2.5rem, 11.4cqw, 4.5rem), 14cqw); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; }
+.homes-title span { display: block; }
+.homes-title .homes-title-end { color: var(--apricot); }
+.homes-pitch, .homes-soon { color: var(--on-wall); font-size: 1.1875rem; font-weight: 500; line-height: 1.4; }
+.homes-pitch { grid-row: 3; padding-top: 16px; max-width: 30em; }
+.homes-soon { grid-row: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 12px; color: var(--apricot); font-weight: 700; }
+
+/* A cena sobe por trás do texto até a altura das cabeças, e a parede dela some na parede da página. */
+.scene { grid-row: 5; overflow: hidden; }
+.scene img { display: block; width: 100%; height: auto; }
+.scene-friends { height: calc(1.08 * var(--room)); margin-top: calc(-0.32 * var(--room)); mask-image: linear-gradient(transparent 22%, #000 40%); }
+.scene-couple, .caption-couple { display: none; }
+.caption { padding: 16px var(--gutter) 0; color: var(--muted); line-height: 1.45; }
+
+/* A conta */
+.bill { padding: 72px 0 80px; }
+.bill-intro, .kinds, .splits, .sentence, .cast legend, .result { box-sizing: border-box; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.bill h2 { margin-bottom: 12px; }
+.bill-intro p { max-width: 34em; color: var(--muted); }
+/* Os dois tipos de casa, com a mesma pergunta do app. */
+.kinds { display: grid; gap: 10px; margin-top: 32px; margin-bottom: 0; padding-block: 0; border: 0; }
+.kinds legend { margin-bottom: 14px; padding: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
+.kind { position: relative; display: grid; align-content: start; gap: 2px; padding: 14px 18px 14px 52px; background: var(--surf); border: 2px solid var(--line); border-radius: 14px; color: var(--muted); font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.kind strong { color: var(--ink); font-size: 1.1875rem; line-height: 1.3; }
+.kind input { position: absolute; left: 18px; top: 17px; width: 20px; height: 20px; margin: 0; accent-color: var(--acc); }
+.kind span { text-wrap: balance; }
+.kind:hover, .kind:has(:checked) { border-color: var(--acc); }
+.kind:has(:focus-visible) { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+/* Os dois jeitos de dividir, que só o relacionamento tem. */
+.splits { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; margin-bottom: 0; padding-block: 0; border: 0; }
+.splits p { flex: 1 1 16em; text-wrap: balance; color: var(--muted); line-height: 1.4; }
+.split-options { display: flex; padding: 4px; background: var(--acc-soft); border-radius: 14px; }
+.split { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; color: var(--acc); font-weight: 600; line-height: 1.2; cursor: pointer; }
+.split input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.split:has(:checked) { background: var(--acc); color: var(--on-wall); }
+.split:has(:focus-visible) { outline: 3px solid var(--acc); outline-offset: 3px; }
+
+/* O que é só de uma casa, ou só de um jeito de dividir, some quando o outro está escolhido. Nesta conta, amigos dividem igual. */
+.bill-form:has([value="friends"]:checked) :is(.relationship-only, .income-only),
+.bill-form:has([value="relationship"]:checked) .friends-only,
+.bill-form:has([value="equal"]:checked) .income-only,
+.bill-form:has([value="relationship"]:checked):has([value="income"]:checked) .equal-only { display: none; }
+
+.sentence { display: flex; flex-wrap: wrap; gap: 12px 10px; margin-top: 28px; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.sentence-part { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.amount, .stepper { display: inline-flex; align-items: center; min-height: 52px; background: var(--surf); border: 2px solid var(--ink); border-radius: 14px; }
+.amount { gap: 6px; padding: 0 14px; max-width: 100%; }
+.amount:focus-within { outline: 3px solid var(--acc); outline-offset: 2px; }
+.amount input { width: 6.2em; field-sizing: content; min-width: 2.6em; max-width: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.stepper button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--acc); cursor: pointer; }
+.stepper button:hover { background: var(--acc-soft); }
+.stepper button[aria-disabled="true"] { color: var(--muted); opacity: 0.45; cursor: default; background: none; }
+.stepper button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.stepper svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.stepper #people { min-width: 1.2em; text-align: center; font-variant-numeric: tabular-nums; }
+
+@supports (field-sizing: content) { .amount input { width: auto; } }
+
+/* O elenco: a faixa se reparte pelo número de pessoas, como a conta. */
+.cast { min-width: 0; max-width: var(--page); margin: 28px auto 0; padding: 0; border: 0; }
+.cast legend { width: 100%; margin-bottom: 16px; color: var(--muted); }
+.cast-row { display: flex; flex-wrap: wrap; gap: var(--slab) 6px; }
+.person { --height: 190px; position: relative; flex: 1 1 22%; min-width: 0; height: var(--height); background: var(--warm-soft); cursor: pointer; transition: background-color 0.25s ease-out; }
+.cast-row:has(.person:nth-child(5):not([hidden])) .person { --height: 150px; flex-basis: 30%; }
+.person img, .couple-panel img { box-sizing: border-box; display: block; width: 100%; height: 100%; padding: 12px 4px 0; object-fit: contain; object-position: 50% 100%; }
+.person .pose { padding: 0; object-fit: cover; } /* a planta, a almofada e a caixa são fotos, e não recortes */
+.person input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.person-name { position: absolute; left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 3px 9px; background: var(--bg); border-radius: 7px; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.person-name::first-letter { text-transform: uppercase; }
+.person-paid { display: none; }
+.person:has(:checked), .couple-panel { background: var(--apricot); }
+.person:has(:checked) .person-paid { display: inline; }
+.person:has(:checked) .pose-owes, .person:not(:has(:checked)) .pose-paid { display: none; }
+.person:has(:focus-visible) { outline: 4px solid var(--acc); outline-offset: 3px; z-index: 1; }
+
+/* O casal: cada painel tem a largura da parte de cada um. */
+.couple { display: flex; gap: 6px; max-width: var(--page); margin: 28px auto 0; }
+.couple-panel { position: relative; flex: 1 1 0; min-width: 24%; height: 190px; transition: flex-grow 0.35s ease-out; }
+
+.result { display: grid; gap: 28px; padding-top: 28px; }
+.debt { font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+/* O tamanho cabe em R$ 499.999,99, a maior parte possível. */
+.landing .debt-amount { margin: 2px 0 4px; color: var(--owe); font-size: 13cqw; font-weight: 800; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.shares { display: grid; gap: 14px; }
+.share { display: block; color: var(--owe); font-size: 10cqw; font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.remarks { display: grid; gap: 10px; align-content: end; max-width: 30em; color: var(--muted); }
+.remark { color: var(--ink); font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.remarks .heads-up { display: flex; gap: 8px; color: var(--ink); font-size: 1.125rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.heads-up::before { content: "*" / ""; color: var(--acc); font-size: 2.25em; line-height: 0.9; }
+
+/* Dois cômodos, com a mesma laje do topo entre eles. */
+.rooms { display: grid; gap: var(--slab); max-width: var(--page); margin: 0 auto; }
+.room { display: grid; align-content: center; justify-items: start; gap: 16px; padding: 56px var(--gutter); background: var(--wall) url("img/wall.webp") 0 0 / 200px; color: var(--on-wall); }
+.room p { max-width: 30em; font-size: 1.1875rem; font-weight: 500; line-height: 1.45; }
+.room-scene { position: relative; }
+.room-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* De quem é a vez: o balão aponta para a cabeça, e o ponto da ponta não sai do lugar com a letra grande. */
+.room .turn-remark { margin-top: 12px; color: var(--apricot); font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.turn-done, .follow { display: inline-flex; align-items: center; min-height: 52px; box-sizing: border-box; padding: 10px 24px; border: 0; border-radius: 14px; background: var(--apricot); color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.turn-done:hover, .follow:hover { background: var(--on-wall); }
+.turn-done:focus-visible, .follow:focus-visible { outline: 3px solid var(--on-wall); outline-offset: 3px; }
+.turn-tag { position: absolute; left: var(--chest); top: 57%; translate: -50% 0; padding: 6px 12px; border-radius: 12px; background: var(--apricot); font-size: min(1rem, 5.2cqw); font-weight: 700; line-height: 1.3; white-space: nowrap; transition: left 0.35s ease-out; }
+.turn-tag::before { content: ""; position: absolute; left: 50%; bottom: 100%; margin: 0 0 -1px -9px; border: 9px solid transparent; border-bottom-color: var(--apricot); border-top: 0; }
+.turn-tag[data-resident="mia"] { --chest: 28%; }
+.turn-tag[data-resident="leo"] { --chest: 74%; }
+
+/* A conversa com o heemo, do jeito que ela aparece no app. */
+.talk, .households, .questions { max-width: var(--page); margin: 0 auto; padding: 72px var(--gutter) 80px; box-sizing: border-box; }
+.talk { display: grid; gap: 36px; }
+.talk-text { display: grid; gap: 16px; }
+.talk-text p, .household p, .questions p { max-width: 34em; color: var(--muted); }
+.talk-screen { display: block; justify-self: center; width: min(100%, 390px); height: auto; }
+
+/* O Mural: a letra cresce com o peso do incômodo. */
+.board { max-width: var(--page); margin: 0 auto var(--slab); padding: 64px var(--gutter) 0; background: var(--apricot); }
+.concerns { display: grid; gap: 24px; margin: 36px 0; }
+.concerns div { line-height: 1.12; }
+.concerns dt { margin-bottom: 4px; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.concerns dd { margin: 0; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+.concerns div:nth-child(1) dd { font-size: 1.375rem; }
+.concerns div:nth-child(2) dd { font-size: min(clamp(1.75rem, 7.4cqw, 3.25rem), 12cqw); }
+.concerns div:nth-child(3) dd { font-size: min(11.5cqw, 5.5rem); line-height: 1; }
+.board-how { max-width: 34em; }
+.board-pair { display: flex; justify-content: center; align-items: end; margin-top: 32px; }
+.board-pair img { display: block; min-width: 0; height: auto; }
+.board-pair img:first-child { width: 45%; }
+.board-pair img:last-child { width: 55%; }
+
+/* Para quem é */
+.households { display: grid; gap: 64px; }
+.household img { display: block; width: auto; height: min(300px, 62cqw); margin-bottom: 24px; }
+.household h2 { margin-bottom: 12px; }
+
+/* As dúvidas */
+.questions h2 { margin-bottom: 24px; }
+.questions details { border-bottom: 2px solid var(--line); }
+.questions summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 12px 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: "+"; color: var(--acc); font-size: 1.75rem; line-height: 1; }
+.questions details[open] summary::after { content: "−"; }
+.questions summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
+.questions details p { padding-bottom: 20px; }
+
+.site-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; max-width: var(--page); margin: 0 auto; padding: 24px var(--gutter) 40px; }
+.landing nav { display: flex; flex-wrap: wrap; margin-inline: -6px; font-size: 0.9375rem; }
+.landing nav a { padding: 10px 6px; color: inherit; font-weight: 500; }
+.landing .idiomas a { text-decoration: none; }
+.landing .idiomas a:hover, .landing .idiomas a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.homes-bar .idiomas { color: var(--on-wall); font-size: 0.875rem; }
+.homes-bar .idiomas a:focus-visible { outline-color: var(--apricot); }
+
+@media (scripting: none) { .bill-form, .turn-done { display: none; } }
+
+@media (min-width: 800px) {
+  .homes-plan { --room: calc((100cqw - var(--slab)) / 2); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--slab); }
+  .homes-plan::before { grid-area: 1 / 1 / 5 / 2; }
+  .homes-plan::after { content: ""; grid-area: 1 / 2 / 5 / 3; background: var(--wall) url("img/wall.webp") 0 0 / 200px; }
+  .homes-bar { grid-column: 1 / -1; padding-block: 24px 32px; }
+  .homes-logo { height: 40px; }
+  .homes-title { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: 0; font-size: clamp(2rem, 4.2cqw, 4.25rem); }
+  .homes-title span { padding: 0 var(--gutter); }
+  .homes-pitch, .homes-soon { grid-row: 3; padding-top: 14px; }
+  .homes-soon, .scene-friends, .caption-friends { grid-column: 2; }
+  .scene { grid-row: 4; }
+  .scene-couple { display: block; height: calc(0.98 * var(--room)); margin-top: calc(-0.19 * var(--room)); mask-image: linear-gradient(transparent 12%, #000 24%); }
+  .scene-friends { height: calc(1.12 * var(--room)); margin-top: calc(-0.33 * var(--room)); }
+  .caption { grid-row: 5; max-width: 32em; }
+  .caption-couple { display: block; }
+
+  .bill { padding: 88px 0 104px; }
+  .bill-intro, .result { display: grid; grid-template-columns: 3fr 2fr; column-gap: 40px; align-items: end; }
+  .bill h2 { margin: 0; }
+  .sentence, .debt { font-size: 1.75rem; }
+  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .kinds legend { font-size: 1.375rem; }
+  .sentence { margin-top: 28px; }
+  .amount, .stepper { min-height: 60px; }
+  .cast-row { flex-wrap: nowrap; }
+  .landing .cast-row .person { --height: clamp(220px, 21cqw, 320px); flex: 1 1 0; }
+  .couple-panel { height: clamp(220px, 21cqw, 320px); }
+  .person-name { left: 12px; bottom: 12px; font-size: 1rem; }
+  .result { padding-top: 40px; }
+  .landing .debt-amount { font-size: min(7.6cqw, 6.25rem); }
+  .shares { grid-template-columns: repeat(2, max-content); gap: 16px 48px; }
+  .share { font-size: min(4.6cqw, 4rem); }
+
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rooms-turns { grid-template-columns: 3fr 2fr; }
+  .rooms-mirrored .room { order: 1; }
+  .turn-tag { padding: 8px 14px; font-size: 1.125rem; }
+  .room { gap: 20px; padding-block: 72px; }
+  .room h2, .household h2 { font-size: min(clamp(2rem, 4.5cqw, 4rem), 5.1cqw); }
+  .talk, .households, .questions { padding-block: 112px 120px; }
+  .talk { grid-template-columns: 3fr 2fr; column-gap: 40px; align-items: center; }
+  .talk-text { gap: 24px; }
+  .talk-text p { font-size: 1.1875rem; }
+  .households { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .household img { height: clamp(260px, 27cqw, 400px); }
+  .board { display: grid; grid-template-columns: 3fr 2fr; column-gap: 40px; }
+  .board h2 { grid-column: 1 / -1; }
+  .board { padding-top: 104px; }
+  .board h2 { max-width: 14em; }
+  .concerns { grid-row: 2 / 4; align-content: start; gap: 32px; margin: 56px 0 104px; }
+  .landing .board-how { margin-top: 56px; }
+  .board-pair { align-self: end; margin-top: 40px; }
+  .concerns div:nth-child(1) dd { font-size: 1.75rem; }
+  .questions { display: grid; grid-template-columns: 2fr 3fr; column-gap: 40px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-arriving { animation: squeeze-in 0.35s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .person, .couple-panel, .turn-tag { transition: none; } }
+@keyframes squeeze-in { from { flex-grow: 0.001; flex-basis: 0; opacity: 0; } }
