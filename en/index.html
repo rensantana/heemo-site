@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="en" href="https://heemo.app/en/"/>
 <link rel="alternate" hreflang="es" href="https://heemo.app/es/"/>
 <link rel="alternate" hreflang="x-default" href="https://heemo.app/en/"/>
-<script id="texts" type="application/json">{"lang": "en", "moeda_regiao": "en-US", "moeda_codigo": "USD", "exemplo": {"relationship": "1,500.00", "friends": "79.90"}, "elenco": {"leo": "Leo", "mia": "Mia", "ben": "Ben", "zoe": "Zoe", "max": "Max", "plant": "the plant", "pillow": "the pillow", "pizza-box": "the pizza box"}, "resultado": {"sem_valor": "Type an amount to split.", "ninguem_deve": "Nobody owes anything.", "um_deve": "{quem} owes", "varios_devem": "{quem} owe", "um_para": "to {pagou}.", "varios_para": "each, to {pagou}.", "sem_sobra": "Whoever paid has already covered their share: {parte}.", "sobra_um": "Whoever paid covers {parte}, including the leftover cent.", "sobra_varios": "Whoever paid covers {parte}, including the {sobra} leftover cents."}, "renda": {"leo": "4,500", "mia": "3,000", "falta": "Type in what each of them earns.", "metade": "They earn about the same, so each one pays half.", "peso": "Each one puts in {parte} of every {cem} they earn.", "cerca": "about {valor}", "meio_a_meio": "Split in half, it would be harder on {menos}."}, "comentario_dois": "There are two of you: if it wasn’t you, that narrows it down.", "comentarios": {"2": "Two: half the fridge each.", "3": "Three: one washes, one dries, one suddenly has a call.", "4": "Four: we ran out of people. The plant is in.", "5": "Five: the pillow is chipping in.", "6": "Six: even the pizza box pays its share."}, "vezes": {"leo": {"vez": "Leo’s turn", "fala": "Leo has located the sponge. It’s a start."}, "mia": {"vez": "Mia’s turn", "fala": "Mia washes everything. Except Leo’s pan."}}}</script>
+<script id="texts" type="application/json">{"lang": "en", "moeda_regiao": "en-US", "moeda_codigo": "USD", "exemplo": {"relationship": "1,500.00", "friends": "79.90"}, "elenco": {"leo": "Leo", "mia": "Mia", "ben": "Ben", "zoe": "Zoe", "max": "Max", "plant": "the plant", "pillow": "the pillow", "pizza-box": "the pizza box"}, "resultado": {"sem_valor": "Type an amount to split.", "ninguem_deve": "Nobody owes anything.", "um_deve": "{quem} owes", "varios_devem": "{quem} owe", "um_para": "to {pagou}.", "varios_para": "each, to {pagou}.", "sem_sobra": "The share of whoever paid is {parte}.", "sobra_um": "The share of whoever paid is {parte}, including the leftover cent.", "sobra_varios": "The share of whoever paid is {parte}, including the {sobra} leftover cents."}, "renda": {"leo": "4,500", "mia": "3,000", "falta": "Type in what each of them earns.", "metade": "They earn about the same, so each one pays half.", "peso": "Each one pays {parte} of every {cem} they earn.", "cerca": "about {valor}", "meio_a_meio": "Split in half, it would be harder on {menos}."}, "comentario_dois": "Two of you: half the pizza each.", "comentarios": {"2": "Two: half the fridge each.", "3": "Three: one washes, one dries, one suddenly has a call.", "4": "Four: we ran out of people. The plant is in.", "5": "Five: the pillow is chipping in.", "6": "Six: even the pizza box pays its share."}, "vezes": {"ben": {"vez": "Ben’s turn", "fala": "Ben has located the sponge. It’s a start."}, "zoe": {"vez": "Zoe’s turn", "fala": "Zoe washes everything. Except Ben’s pan."}, "max": {"vez": "Max’s turn", "fala": "Max is letting it soak. Since last Thursday."}}}</script>
 <script type="module" src="../assets/landing/bill.js"></script>
 <script type="module" src="../assets/landing/turns.js"></script>
 </head>
@@ -37,7 +37,8 @@
       </header>
       <h1 class="homes-title"><span>An organized home.</span> <span class="homes-title-end">Zero drama.</span></h1>
       <p class="homes-pitch">The app for people who live together to keep up with chores, shopping and bills.</p>
-      <p class="homes-soon"><span>Coming soon to iPhone and Android.</span> <a class="follow" href="https://www.instagram.com/heemo.app/">Follow on Instagram</a></p>
+      <p class="homes-soon"><span>Coming soon to iPhone and Android.</span> <a class="action" href="https://www.instagram.com/heemo.app/">Follow on Instagram</a></p>
+      
       <div class="scene scene-couple"><img src="../assets/landing/img/leo-mia.webp" alt="Leo and Mia, two felt characters, hugging and laughing among moving boxes. Mia is holding the house key." width="1080" height="1240" loading="lazy"></div>
       <div class="scene scene-friends"><img src="../assets/landing/img/friends.webp" alt="Ben, Zoe and Max, three felt characters, laughing in their new place. Zoe is showing off a key with the heemo symbol." width="1080" height="1240" fetchpriority="high"></div>
       <p class="caption caption-couple">Leo says the pan is soaking. Mia says it has lived there since Tuesday.</p>
@@ -48,92 +49,93 @@
   <section class="bill" aria-labelledby="bill-title">
     <div class="bill-intro">
       <h2 id="bill-title">You split the pizza.<br>Now split the bill.</h2>
-      <p>heemo has two kinds of home. Pick yours and type in a bill.</p>
+      <p>heemo has two kinds of home. Pick yours and see what each person pays.</p>
       <noscript><p>To try the math here, turn on JavaScript in your browser.</p></noscript>
     </div>
     <form id="bill" class="bill-form">
-      <fieldset id="kinds" class="kinds">
-        <legend>Who do you share your home with?</legend>
-        <label class="kind"><input type="radio" name="kind" value="relationship" autocomplete="off" checked><strong>Relationship</strong> <span>The two of you choose: split evenly or by income.</span></label>
-        <label class="kind"><input type="radio" name="kind" value="friends" autocomplete="off"><strong>Friends and roommates</strong> <span>Every bill is split evenly.</span></label>
-      </fieldset>
-      <fieldset id="splits" class="splits relationship-only">
-        <legend class="only-read">How to split the bill</legend>
-        <div class="split-options">
-          <label class="split"><input type="radio" name="split" value="equal" autocomplete="off">Evenly</label>
-          <label class="split"><input type="radio" name="split" value="income" autocomplete="off" checked>By income</label>
+      <div class="bill-setup">
+        <fieldset id="kinds" class="kinds">
+          <legend>Who do you share your home with?</legend>
+          <label class="kind"><input type="radio" name="kind" value="relationship" autocomplete="off" checked><strong>Relationship</strong> <span>The two of you choose: split evenly or by income.</span></label>
+          <label class="kind"><input type="radio" name="kind" value="friends" autocomplete="off"><strong>Friends and roommates</strong> <span>Every bill is split evenly.</span></label>
+        </fieldset>
+        <fieldset id="splits" class="splits relationship-only">
+          <legend class="only-read">How to split the bill</legend>
+          <div class="split-options">
+            <label class="split"><input type="radio" name="split" value="equal" autocomplete="off">Evenly</label>
+            <label class="split"><input type="radio" name="split" value="income" autocomplete="off" checked>By income</label>
+          </div>
+          <p class="equal-only">Each one pays half.</p>
+          <p class="income-only">Whoever earns more pays a little more. That way, the bill feels the same to both.</p>
+        </fieldset>
+        <div class="fields">
+          <label class="field">Bill amount
+            <span class="amount"><span>$</span><input id="amount" type="text" inputmode="numeric" autocomplete="off" value="1,500.00"></span>
+          </label>
+          <div class="field friends-only"><span id="people-label">How many people</span>
+            <span class="stepper" role="group" aria-labelledby="people-label">
+              <button id="fewer" type="button" aria-label="One person fewer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+              <span id="people">3</span>
+              <button id="more" type="button" aria-label="One more person"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
+            </span>
+          </div>
+          <label class="field income-only">Leo earns per month
+            <span class="amount"><span>$</span><input id="leo-income" type="text" inputmode="numeric" autocomplete="off" value="4,500"></span>
+          </label>
+          <label class="field income-only">Mia earns per month
+            <span class="amount"><span>$</span><input id="mia-income" type="text" inputmode="numeric" autocomplete="off" value="3,000"></span>
+          </label>
         </div>
-        <p class="equal-only">Each one pays half.</p>
-        <p class="income-only">Whoever earns more pays a little more. That way, the bill feels the same to both.</p>
-      </fieldset>
-      <div class="sentence">
-        <label class="sentence-part">A bill of
-          <span class="amount"><span aria-hidden="true">$</span><input id="amount" type="text" inputmode="numeric" autocomplete="off" value="1,500.00" aria-label="Bill amount, in dollars"></span>
-        </label>
-        <span class="sentence-part relationship-only equal-only">for Leo and Mia.</span>
-        <span class="sentence-part friends-only">for
-          <span class="stepper" role="group" aria-label="How many people live there">
-            <button id="fewer" type="button" aria-label="One person fewer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
-            <span id="people">3</span>
-            <button id="more" type="button" aria-label="One more person"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
-          </span>
-          people.
-        </span>
-        <label class="sentence-part income-only">Leo earns
-          <span class="amount"><span aria-hidden="true">$</span><input id="leo-income" type="text" inputmode="numeric" autocomplete="off" value="4,500"></span>
-        </label>
-        <label class="sentence-part income-only">and Mia earns
-          <span class="amount"><span aria-hidden="true">$</span><input id="mia-income" type="text" inputmode="numeric" autocomplete="off" value="3,000"></span>
-          a month.
-        </label>
+        <p class="bill-privacy">Nothing you type leaves this page.</p>
       </div>
-      <fieldset id="couple-cast" class="cast relationship-only equal-only">
-        <legend>Who paid? Tap someone.</legend>
-        <div class="cast-row">
+      <div class="bill-outcome">
+        <fieldset id="couple-cast" class="cast relationship-only equal-only">
+          <legend>Who paid? Tap someone.</legend>
+          <div class="cast-row">
             <label class="person"><input type="radio" name="couple-payer" value="leo" checked><img class="pose-paid" src="../assets/landing/img/leo-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/leo-owes.webp" alt=""><span class="person-name">Leo<span class="person-paid"> paid</span></span></label>
             <label class="person"><input type="radio" name="couple-payer" value="mia"><img class="pose-paid" src="../assets/landing/img/mia-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/mia-owes.webp" alt=""><span class="person-name">Mia<span class="person-paid"> paid</span></span></label>
-        </div>
-      </fieldset>
-      <fieldset id="friends-cast" class="cast friends-only">
-        <legend>Who paid? Tap someone.</legend>
-        <div class="cast-row">
+          </div>
+        </fieldset>
+        <fieldset id="friends-cast" class="cast friends-only">
+          <legend>Who paid? Tap someone.</legend>
+          <div class="cast-row">
             <label class="person"><input type="radio" name="friends-payer" value="ben" checked><img class="pose-paid" src="../assets/landing/img/ben-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/ben-owes.webp" alt=""><span class="person-name">Ben<span class="person-paid"> paid</span></span></label>
             <label class="person"><input type="radio" name="friends-payer" value="zoe"><img class="pose-paid" src="../assets/landing/img/zoe-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/zoe-owes.webp" alt=""><span class="person-name">Zoe<span class="person-paid"> paid</span></span></label>
             <label class="person"><input type="radio" name="friends-payer" value="max"><img class="pose-paid" src="../assets/landing/img/max-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/max-owes.webp" alt=""><span class="person-name">Max<span class="person-paid"> paid</span></span></label>
             <label class="person" hidden><input type="radio" name="friends-payer" value="plant"><img class="pose" src="../assets/landing/img/plant.webp" alt=""><span class="person-name">the plant<span class="person-paid"> paid</span></span></label>
             <label class="person" hidden><input type="radio" name="friends-payer" value="pillow"><img class="pose" src="../assets/landing/img/pillow.webp" alt=""><span class="person-name">the pillow<span class="person-paid"> paid</span></span></label>
             <label class="person" hidden><input type="radio" name="friends-payer" value="pizza-box"><img class="pose" src="../assets/landing/img/pizza-box.webp" alt=""><span class="person-name">the pizza box<span class="person-paid"> paid</span></span></label>
+          </div>
+        </fieldset>
+        <div class="couple income-only" aria-hidden="true">
+          <div id="leo-panel" class="couple-panel"><img src="../assets/landing/img/leo-paid.webp" alt="" width="419" height="560"><span class="person-name">Leo</span></div>
+          <div id="mia-panel" class="couple-panel"><img src="../assets/landing/img/mia-paid.webp" alt="" width="382" height="560"><span class="person-name">Mia</span></div>
         </div>
-      </fieldset>
-      <div class="couple income-only" aria-hidden="true">
-        <div id="leo-panel" class="couple-panel"><img src="../assets/landing/img/leo-paid.webp" alt="" width="419" height="560"><span class="person-name">Leo</span></div>
-        <div id="mia-panel" class="couple-panel"><img src="../assets/landing/img/mia-paid.webp" alt="" width="382" height="560"><span class="person-name">Mia</span></div>
-      </div>
-      <div class="result equal-only">
-        <div class="debt">
-          <p id="debt-who"></p>
-          <p id="debt-amount" class="debt-amount"></p>
-          <p id="debt-to"></p>
-        </div>
-        <div class="remarks">
-          <p id="remark" class="remark"></p>
-          <p id="leftover"></p>
-          <p class="heads-up friends-only">On any expense, you can also split by amount or by percentage.</p>
-          <p><span class="relationship-only">In heemo, every expense is split as soon as you add it.</span> Nothing you type leaves this page.</p>
-        </div>
-      </div>
-      <div class="result income-only">
-        <div class="debt">
-          <p id="income-missing"></p>
-          <div id="income-shares" class="shares">
-            <p><span id="leo-pays">Leo pays</span> <strong id="leo-share" class="share"></strong></p>
-            <p><span id="mia-pays">Mia pays</span> <strong id="mia-share" class="share"></strong></p>
+        <div class="result equal-only">
+          <div class="debt">
+            <p id="debt-who"></p>
+            <p id="debt-amount" class="debt-amount"></p>
+            <p id="debt-to"></p>
+          </div>
+          <div class="remarks">
+            <p id="remark" class="remark"></p>
+            <p id="leftover"></p>
+            <p class="heads-up friends-only">On any expense, you can also split by amount or by percentage.</p>
           </div>
         </div>
-        <div class="remarks">
-          <p id="income-weight" class="remark"></p>
-          <p id="income-comparison"></p>
-          <p>In heemo, splitting by income is optional and only for people in a relationship. What you earn never leaves your phone. Nothing you type leaves this page.</p>
+        <div class="result income-only">
+          <div class="debt">
+            <p id="income-missing"></p>
+            <div id="income-shares" class="shares">
+              <p><span id="leo-pays">Leo pays</span> <strong id="leo-share" class="share"></strong></p>
+              <p><span id="mia-pays">Mia pays</span> <strong id="mia-share" class="share"></strong></p>
+            </div>
+          </div>
+          <div class="remarks">
+            <p id="income-weight" class="remark"></p>
+            <p id="income-comparison"></p>
+            <p>In heemo, splitting by income is optional and only for people in a relationship. What you earn never leaves your phone.</p>
+          </div>
         </div>
       </div>
       <p id="announcement" class="only-read" role="status"></p>
@@ -143,35 +145,81 @@
   <section class="rooms rooms-turns" aria-labelledby="turns-title">
     <div class="room">
       <h2 id="turns-title">“But I did it last time.”</h2>
-      <p>Chores that repeat move from one person to the next. heemo shows whose turn it is, so nobody has to present evidence.</p>
-      <p id="turn-remark" class="turn-remark" role="status">Leo has located the sponge. It’s a start.</p>
-      <button id="turn-done" class="turn-done" type="button">Dishes done</button>
+      <p>Chores move from one person to the next. heemo shows whose turn it is, so nobody has to argue about it.</p>
     </div>
-    <div class="room-scene">
-      <img src="../assets/landing/img/dishes.webp" alt="Leo, a felt character, smiles sheepishly next to the dirty pan. Mia looks at him with her arms crossed." width="1080" height="1560" loading="lazy">
-      <p id="turn-tag" class="turn-tag" data-resident="leo">Leo’s turn</p>
+    <div class="turn-scene">
+      <img class="turn-kitchen" src="../assets/landing/img/kitchen.webp" alt="The kitchen Ben, Zoe and Max share, three felt characters. Whoever is on dish duty looks like they just got caught." width="1536" height="1024" loading="lazy">
+      <div class="mates">
+        <div class="mate on-turn" data-resident="ben"><p class="turn-tag">Ben’s turn</p><img class="pose-paid" src="../assets/landing/img/ben-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/ben-owes.webp" alt=""></div>
+        <div class="mate" data-resident="zoe"><p class="turn-tag">Zoe’s turn</p><img class="pose-paid" src="../assets/landing/img/zoe-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/zoe-owes.webp" alt=""></div>
+        <div class="mate" data-resident="max"><p class="turn-tag">Max’s turn</p><img class="pose-paid" src="../assets/landing/img/max-paid.webp" alt=""><img class="pose-owes" src="../assets/landing/img/max-owes.webp" alt=""></div>
+      </div>
+      <div class="turn-bar">
+        <p id="turn-remark" role="status">Ben has located the sponge. It’s a start.</p>
+        <button id="turn-done" class="action turn-done" type="button">Dishes done</button>
+      </div>
     </div>
   </section>
 
   <section class="talk" aria-labelledby="talk-title">
     <div class="talk-text">
-      <h2 id="talk-title">Three bottles of ketchup. No toilet paper.</h2>
-      <p>Tell heemo in your own words, out loud or in writing. It splits the bill, puts what’s missing on the house list and shows you everything before saving.</p>
+      <h2 id="talk-title">Say it, and heemo writes it down.</h2>
+      <p>Type or talk, like in any chat. heemo splits the bill, adds what’s missing to the shopping list and shows you everything before saving.</p>
+      
     </div>
-    <img class="talk-screen" src="../assets/landing/img/chat-en.webp" alt="A chat with heemo. Someone writes “I paid 80 for pizza and we ran out of toilet paper”, and heemo shows the expense already split three ways and toilet paper on the shopping list." width="780" height="1205" loading="lazy">
+    <div class="chat" role="img" aria-label="A chat with heemo. Someone writes “I paid 80 for pizza and we ran out of toilet paper”, and heemo shows the expense already split three ways and toilet paper on the shopping list.">
+      <p class="chat-bar"><img src="../assets/simbolo.svg" alt="" width="40" height="40">Talk to heemo</p>
+      <div class="chat-messages">
+        <p class="bubble bubble-mine">I paid 80 for pizza and we ran out of toilet paper</p>
+        <p class="bubble">Can you check this?</p>
+        <div class="bubble chat-card">
+          <p class="chat-small">When you save, heemo will do 2 things</p>
+          <p><strong>1. Create the expense Pizza</strong> <span class="chat-small">You paid</span></p>
+          <p class="chat-total">$80.00</p>
+          <p class="chat-shares"><span><b>Z</b>You: $26.68</span><span><b>B</b>Ben: $26.66</span><span><b>M</b>Max: $26.66</span></p>
+          <p><strong>2. Add Toilet paper to the shopping list</strong> <span class="chat-small">Whoever goes to the supermarket will see it</span></p>
+          <p class="chat-save">Looks right, save</p>
+          <p class="chat-fix">Fix something</p>
+        </div>
+      </div>
+      <p class="chat-field"><span>Type here</span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></p>
+    </div>
+  </section>
+
+  <section class="passwords" aria-labelledby="passwords-title">
+    <div class="passwords-text">
+      <h2 id="passwords-title">“What’s the Wi-⁠Fi password?” Never again.</h2>
+      <p>Wi-Fi, streaming, the front door code: all in one place, and only the people you live with can see it. When someone moves out, heemo reminds you which passwords to change.</p>
+    </div>
+    <div class="vault">
+      <img class="vault-asker" src="../assets/landing/img/zoe-owes.webp" alt="" width="338" height="560" loading="lazy">
+      <div class="vault-card">
+        <h3>Passwords</h3>
+        <p class="vault-note">Only people who live here can see this</p>
+        <label class="secret"><strong>Wi-Fi</strong> <span class="secret-dots" aria-hidden="true">••••••••</span><span class="secret-value">do-your-dishes</span>
+          <span class="secret-toggle"><input type="checkbox" autocomplete="off"><span class="secret-show">Show</span><span class="secret-hide">Hide</span></span></label>
+        <label class="secret"><strong>Streaming</strong> <span class="secret-dots" aria-hidden="true">••••••••</span><span class="secret-value">not-for-your-ex</span>
+          <span class="secret-toggle"><input type="checkbox" autocomplete="off"><span class="secret-show">Show</span><span class="secret-hide">Hide</span></span></label>
+        <p class="secret"><strong>Front door</strong> <span>Asks for face or fingerprint</span>
+          <svg class="secret-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
+        <p class="vault-reminder"><strong>Change the home passwords?</strong> Nico left and still knows: Wi-⁠Fi, Streaming.</p>
+      </div>
+    </div>
   </section>
 
   <section class="board" aria-labelledby="board-title">
-    <h2 id="board-title">The passive-aggressive sticky note can retire.</h2>
-    <dl class="concerns">
-      <div><dt>Just a reminder</dt><dd>There’s a mug in the living room.</dd></div>
-      <div><dt>It’s bothering me</dt><dd>There are four mugs in the living room.</dd></div>
-      <div><dt>We need to talk</dt><dd>We’re out of mugs.</dd></div>
-    </dl>
-    <p class="board-how">On the Board, you say what’s bothering you, pick how much it weighs and suggest a fix, no finger-pointing. Once it’s settled, someone taps “We sorted it out”. Saturday’s guests and Tuesday’s plumber go there too.</p>
-    <div class="board-pair" aria-hidden="true">
-      <img src="../assets/landing/img/mia-upset.webp" alt="" width="475" height="560" loading="lazy">
-      <img src="../assets/landing/img/leo-shrug.webp" alt="" width="571" height="560" loading="lazy">
+    <div class="board-text">
+      <h2 id="board-title">Someone forgot to flush? Say it without a fight.</h2>
+      <p>On the Board, you say what’s bothering you without pointing fingers. With three or more friends, you don’t even have to add your name. You can also let everyone know about a visit or a repair.</p>
+    </div>
+    <div class="board-scene">
+      <p class="note"><strong>Concern, no name</strong> Someone isn’t flushing. Can we do better?</p>
+      <p class="note"><strong>Notice from Max</strong> My mom is coming for lunch on Sunday.</p>
+      <div class="board-cast">
+        <img src="../assets/landing/img/zoe-paid.webp" alt="" width="435" height="560" loading="lazy">
+        <img src="../assets/landing/img/ben-owes.webp" alt="" width="328" height="560" loading="lazy">
+        <img src="../assets/landing/img/max-owes.webp" alt="" width="412" height="560" loading="lazy">
+      </div>
     </div>
   </section>
 
@@ -179,12 +227,12 @@
     <div class="household">
       <img src="../assets/landing/img/couple-standing.webp" alt="" width="585" height="700" loading="lazy">
       <h2>For people in a relationship</h2>
-      <p>Fifty-fifty, or in proportion to what each of you earns. Agree on it once and it applies to every expense after that.</p>
+      <p>Fifty-fifty, or based on what each of you earns. Choose once and it applies to every expense after that.</p>
     </div>
     <div class="household">
       <img src="../assets/landing/img/friends-standing.webp" alt="" width="804" height="700" loading="lazy">
       <h2>For friends and roommates</h2>
-      <p>Splits start even, with nothing to set up. With three people or more, you can raise a concern without your name showing to the others.</p>
+      <p>Splits start even, with nothing to set up. If an expense is different, split it by amount or by percentage.</p>
     </div>
   </section>
 
@@ -200,11 +248,12 @@
     </div>
   </section>
 
-  <section class="rooms rooms-mirrored" aria-labelledby="soon-title">
+  <section id="test" class="rooms rooms-mirrored" aria-labelledby="end-title">
     <div class="room">
-      <h2 id="soon-title">Coming soon to iPhone and Android.</h2>
-      <p>Leo and Mia are saving you a slice. Realistically, Mia is.</p>
-      <a class="follow" href="https://www.instagram.com/heemo.app/">Follow on Instagram</a>
+      <h2 id="end-title">Coming soon to iPhone and Android.</h2>
+      <p>Leo and Mia are saving you a slice. Hurry, Leo is hungry.</p>
+      <a class="action" href="https://www.instagram.com/heemo.app/">Follow on Instagram</a>
+      
     </div>
     <div class="room-scene">
       <img src="../assets/landing/img/pizza.webp" alt="Leo and Mia, two felt characters, sitting on the rug and toasting with two slices of pizza." width="1080" height="965" loading="lazy">
